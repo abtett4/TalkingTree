@@ -29,7 +29,7 @@ the message box with its port (COM3 or COM4 on Windows; check Device Manager).
 The patch handles up to 18 rings (1990 to 2007), so a bigger tree only needs the Arduino sketch to print more
 values per line. Ring N plays year 1990 + N - 1. The test panel shows the 2019 tree's five rings.
 
-Settings live in `lib/tt-params.pd`. Edit the numbers in the message box and click it to hear the change.
+Settings live in `lib/tt-params.pd`. The output level (`tt_master`) is +18 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
 
 ## How it is put together
 
@@ -59,7 +59,17 @@ Setup needs the network once. After that the piece never uses it.
 
 3. `sudo reboot`. The piece starts about 20 seconds after power on.
 
-Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there.
+Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there. Messages about
+`/dev/ttyACM0` repeating every 5 s just mean the Arduino isn't plugged in yet.
+
+**Playing it on the Pi's screen.** Stop the background copy, then start the patch window with the same audio setup:
+
+```
+sudo systemctl stop talkingtree
+~/TalkingTree/pi/run.sh --gui
+```
+
+Opening the patch from Pd's menu instead uses Pd's default audio settings, which drop out on a Pi 3 B+.
 
 **Offline check.** Unplug the network (or turn off Wi-Fi), pull the power, plug it back in, and touch a ring.
 Nothing in the start-up waits for the network.

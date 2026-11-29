@@ -37,7 +37,7 @@
 #X msg 160 582 \$1 50;
 #X obj 160 612 vline~;
 #X obj 20 642 *~;
-#X obj 20 682 clip~ -1 1;
+#X obj 20 682 expr~ tanh(\$v1);
 #X obj 20 722 outlet~;
 #X connect 2 0 3 0;
 #X connect 3 0 4 0;
