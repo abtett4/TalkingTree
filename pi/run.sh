@@ -29,11 +29,8 @@ for _ in $(seq $card_wait); do
 done
 [ -z "$card" ] && card=Headphones
 dev="plughw:CARD=$card,DEV=0"
-
-# Find that device's number in Pd's list (Pd numbers devices from 1 on the command line).
-idx=$(pd -nogui -noprefs -noaudio -alsa -alsaadd "$dev" -listdev -send "pd quit" 2>&1 |
-  awk -v d="$dev" '/audio output devices/ {out=1} out && index($0, d) {print $1 + 1; exit}')
-idx=${idx:-1}
+# Pd picks the output by this name. (Passing a device number failed on the Pi: Pd opened "???" and
+# stayed silent until ALSA was picked again from the Media menu.)
 
 # Arduino: Unos show up as ttyACM*, most clones as ttyUSB*.
 port=""
@@ -44,6 +41,6 @@ for _ in $(seq $port_wait); do
 done
 port=${port:-/dev/ttyACM0}
 
-echo "talkingtree: audio $dev (device $idx), Arduino $port"
-exec pd $gui -noprefs $rt -alsa -alsaadd "$dev" -audiooutdev "$idx" -noadc -outchannels 2 \
+echo "talkingtree: audio $dev, Arduino $port"
+exec pd $gui -noprefs $rt -alsa -alsaadd "$dev" -audioaddoutdev "$dev" -noadc -outchannels 2 \
   -r 44100 -audiobuf 80 -nomidi -send "tt_port symbol $port" talkingtree.pd
