@@ -29,7 +29,7 @@ the message box with its port (COM3 or COM4 on Windows; check Device Manager).
 The patch handles up to 18 rings (1990 to 2007), so a bigger tree only needs the Arduino sketch to print more
 values per line. Ring N plays year 1990 + N - 1. The test panel shows the 2019 tree's five rings.
 
-Settings live in `lib/tt-params.pd`. The output level (`tt_master`) is +18 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
+Settings live in `lib/tt-params.pd`. For smoother, legato playback raise `tt_xfade` (crossfade on each jump, 5 ms by default) and `tt_speed` (ms between jumps). The output level (`tt_master`) is +18 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
 
 ## How it is put together
 

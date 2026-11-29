@@ -1,11 +1,11 @@
 #N canvas 40 40 481 540 12;
-#X text 20 10 One playback voice. 'play <start> <length> <ms> <array>' fades in over 5 ms and plays <length> samples from <start> in <ms>. 'stop' fades out. The start goes to tabread4~'s onset inlet so positions stay precise deep into long files., f 60;
+#X text 20 10 One playback voice. 'play <start> <length> <ms> <array>' fades in over tt_xfade ms (never longer than the jump interval) and plays <length> samples from <start> in <ms>. 'stop' fades out over the same time. The start goes to tabread4~'s onset inlet so positions stay precise deep into long files., f 60;
 #X obj 20 88 inlet;
 #X obj 20 118 route play stop;
 #X obj 20 158 t l b;
 #X obj 20 198 unpack f f f s;
-#X msg 250 198 1 5;
-#X msg 330 158 0 5;
+#X obj 250 198 expr min(tt_xfade \, tt_speed);
+#X obj 330 158 expr min(tt_xfade \, tt_speed);
 #X msg 240 248 set \$1;
 #X obj 20 288 pack f f;
 #X msg 20 318 0 \, \$1 \$2;
@@ -14,6 +14,8 @@
 #X obj 250 358 vline~;
 #X obj 20 438 *~;
 #X obj 20 478 outlet~;
+#X msg 250 228 1 \$1;
+#X msg 330 188 0 \$1;
 #X connect 1 0 2 0;
 #X connect 2 0 3 0;
 #X connect 3 0 4 0;
@@ -27,8 +29,10 @@
 #X connect 10 0 11 0;
 #X connect 7 0 11 0;
 #X connect 4 0 11 1;
-#X connect 5 0 12 0;
-#X connect 6 0 12 0;
+#X connect 5 0 15 0;
+#X connect 15 0 12 0;
+#X connect 6 0 16 0;
+#X connect 16 0 12 0;
 #X connect 11 0 13 0;
 #X connect 12 0 13 1;
 #X connect 13 0 14 0;

@@ -1,7 +1,7 @@
 #N canvas 40 40 935 596 12;
 #X text 20 10 Settings. Defaults are the ones in docs/BEHAVIOR.md. Edit the numbers in the box and click it (or save and restart) to change them. Each line sends to a receiver of the same name \, which stores it in a [value] that the other parts read., f 60;
 #X obj 20 88 loadbang;
-#X msg 20 118 \; tt_threshold 500 \; tt_speed 213 \; tt_speedspread 2.5 \; tt_brightspread 6.9 \; tt_drybrightspread 5 \; tt_loudspread 12 \; tt_jump 35 \; tt_looplength 1000 \; tt_echomin 0.15 \; tt_echomax 0.6 \; tt_drygain -6 \; tt_delaygain -22 \; tt_master 18 \; tt_yearoffset 0;
+#X msg 20 118 \; tt_threshold 500 \; tt_speed 213 \; tt_speedspread 2.5 \; tt_brightspread 6.9 \; tt_drybrightspread 5 \; tt_loudspread 12 \; tt_jump 35 \; tt_looplength 1000 \; tt_echomin 0.15 \; tt_echomax 0.6 \; tt_drygain -6 \; tt_delaygain -22 \; tt_master 18 \; tt_xfade 5 \; tt_yearoffset 0;
 #X obj 260 118 r tt_threshold;
 #X obj 430 118 v tt_threshold;
 #X text 600 118 touch threshold (raw capacitance), f 45;
@@ -44,6 +44,9 @@
 #X obj 260 534 r tt_yearoffset;
 #X obj 430 534 v tt_yearoffset;
 #X text 600 534 ring N plays data year yearoffset + N - 1, f 45;
+#X obj 260 566 r tt_xfade;
+#X obj 430 566 v tt_xfade;
+#X text 600 566 crossfade on each jump (ms). 5 = staccato as in 2019 \; longer = legato. Capped at the jump interval, f 45;
 #X connect 1 0 2 0;
 #X connect 3 0 4 0;
 #X connect 6 0 7 0;
@@ -59,3 +62,4 @@
 #X connect 36 0 37 0;
 #X connect 39 0 40 0;
 #X connect 42 0 43 0;
+#X connect 45 0 46 0;
