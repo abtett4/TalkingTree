@@ -23,13 +23,14 @@ Defaults are the 2019 patch's startup values.
 | Name | Range | Default | 2019 source |
 | --- | --- | --- | --- |
 | threshold | 0 to 2000 | 500 | `>= 500` everywhere |
-| speed ("Jump every") | 40 to 1000 ms, log | 213 | Speed slider (16), metro interval; 2019 range 100 to 1000 |
+| speed ("Jump every") | 40 to 3000 ms, log | 213 | Speed slider (16), metro interval; 2019 range 100 to 1000 |
 | speedSpread | 0 to 4 octaves | 2.5 | was a linear 0.5 to 1.5x |
 | brightSpread | 0 to 8 octaves | 6.9 | was a linear 50 to 10000 Hz |
 | dryBrightSpread | 0 to 8 octaves | 5 | new; 2019 filtered only the delay |
 | loudSpread | 0 to 24 dB | 12 | new |
 | jump | 0 to 100 % of the file | 35 | `drunk` step, 10% in 2019; raised so playback roams more |
-| loopLength | 40 to 1000 ms, log | 1000 | second slider, loop end offset. 2019 ran 50 to 3000 (default 2373), always longer than the jump interval, so it never audibly repeated. Now it shares the speed range: below "Jump every" it repeats, at or above it does not |
+| loopLength | 40 to 3000 ms, log | 1000 | second slider, loop end offset. 2019 ran 50 to 3000 (default 2373), always longer than the jump interval, so it never audibly repeated. Now it shares the speed range: below "Jump every" it repeats, at or above it does not |
+| xfade ("Crossfade") | 5 to 1000 ms, log | 5 | new. 5 ms only hides the click on each jump, so playback stays staccato as in 2019; longer values blend each loop window into the next (legato). Capped at the jump interval |
 | echoMin, echoMax | 0 to 0.95 | 0.15, 0.6 | feedback range; the year picks a value in it (see Memory below). 2019 had one feedback dial (0.68) |
 | dryGain | -48 to +12 dB | -6 | dry `gain~` (115) |
 | delayGain | -48 to +12 dB | -22 | delay `gain~` (99); set by ear in 2026 |
@@ -64,8 +65,8 @@ Defaults are the 2019 patch's startup values.
    feedback bends the pitch of the whole delay line, which sounds like bubbling. With nothing held, the last time stays.
 6. **Wander.** Each clock tick (every `speed` ms, plus one tick as soon as the clock starts) moves a random walk over
    the file length, with a maximum step of `jump` percent of the file length, wrapping around at the ends. Loop start = walk position; loop end = start +
-   `loopLength` (capped at the file end). The playhead jumps to the new loop start on every tick, which gives the choppy,
-   granular sound of the 2019 piece. Use a short crossfade (about 5 ms) on each jump to avoid clicks. At the default
+   `loopLength` (capped at the file end). The playhead jumps to the new loop start on every tick, as in the 2019 piece,
+   crossfading into it over `xfade` ms (5 ms by default, just enough to avoid clicks; longer for a legato blend). At the default
    settings the playhead never reaches the loop end before the next jump, so `loopLength` only matters when `speed` is slow.
 7. **Signal path.** The sample player loops continuously, playing channel 1 only, as `groove~` did.
    - Dry: player × dryGain to both outputs.

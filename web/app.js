@@ -6,7 +6,6 @@ const FRAME_MS = 66; // the Arduino sketch prints roughly every 60-80 ms
 const POINTER_STRENGTH = 1400;
 const DRY_CUTOFF_CENTER_HZ = 3000; // dry-signal cutoff for a year in the middle of the data's range
 const CUTOFF_CENTER_HZ = 1100; // delay filter cutoff for a year in the middle of the data's range
-const XFADE_S = 0.005; // crossfade when the playhead jumps into a new loop window
 const QUIET_DB = -60; // waveform view: output below this counts as dead air
 const MEMORY_YEARS = 5; // the delay's feedback follows the average of this many previous years
 const SOUND_ABOVE = "leaf2"; // played for years at or above the data's average growth
@@ -18,8 +17,10 @@ const DELAY_DEADBAND_MS = 50; // ignore delay-time changes smaller than this (to
 // Slider ranges were retuned in 2026 so they work together: the two timing sliders share one
 // range and a log scale (equal travel = equal ratio), and both level sliders share one dB range.
 const PARAMS = [
-  { id: "speed", label: "Jump every", min: 40, max: 1000, log: true, value: 213, unit: "ms" },
-  { id: "loopLength", label: "Loop length", min: 40, max: 1000, log: true, value: 1000, unit: "ms" },
+  { id: "speed", label: "Jump every", min: 40, max: 3000, log: true, value: 213, unit: "ms" },
+  { id: "loopLength", label: "Loop length", min: 40, max: 3000, log: true, value: 1000, unit: "ms" },
+  // Crossfade on each jump: 5 ms just hides the click (staccato, as in 2019); longer blends one loop window into the next (legato).
+  { id: "xfade", label: "Crossfade", min: 5, max: 1000, log: true, value: 5, unit: "ms" },
   { id: "speedSpread", label: "Speed spread", min: 0, max: 4, step: 0.1, value: 2.5, unit: "oct" },
   { id: "brightSpread", label: "Brightness spread", min: 0, max: 8, step: 0.1, value: 6.9, unit: "oct" },
   { id: "dryBrightSpread", label: "Dry brightness spread", min: 0, max: 8, step: 0.1, value: 5, unit: "oct" },
@@ -212,9 +213,8 @@ class Engine {
     this.timer = null;
   }
   // drunk over the file length (2019 used a step of 10% of the file; now the Jump distance slider). Each tick the
-  // playhead jumps into the new loop window, as groove~ did in 2019: that is the choppy,
-  // granular sound. A browser buffer source can't seek, so each tick starts a new one and
-  // crossfades over a few ms to avoid clicks.
+  // playhead jumps into the new loop window, as groove~ did in 2019. A browser buffer source can't
+  // seek, so each tick starts a new one and crossfades into it over the Crossfade time.
   step() {
     if (!this.buffer) return;
     const len = this.buffer.duration * 1000;
@@ -231,17 +231,20 @@ class Engine {
     s.loopStart = start;
     s.loopEnd = end;
     s.playbackRate.value = this.rate;
+    // Never longer than the jump interval, or each voice is replaced before it fades all the way in.
+    const xf = Math.min(this.p.xfade, this.p.speed) / 1000;
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(1, t + XFADE_S);
+    g.gain.linearRampToValueAtTime(1, t + xf);
     s.connect(g);
     g.connect(this.yearGain);
     s.start(t, start);
     if (this.source) {
       const old = this.source, oldGain = this.voiceGain;
-      oldGain.gain.setValueAtTime(1, t);
-      oldGain.gain.linearRampToValueAtTime(0, t + XFADE_S);
-      old.stop(t + XFADE_S + 0.01);
+      // Hold wherever the old voice is (it may still be fading in).
+      oldGain.gain.cancelAndHoldAtTime(t);
+      oldGain.gain.linearRampToValueAtTime(0, t + xf);
+      old.stop(t + xf + 0.01);
       old.onended = () => oldGain.disconnect();
     }
     this.source = s;
