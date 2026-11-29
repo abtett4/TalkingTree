@@ -17,10 +17,11 @@ const DELAY_DEADBAND_MS = 50; // ignore delay-time changes smaller than this (to
 // Slider ranges were retuned in 2026 so they work together: the two timing sliders share one
 // range and a log scale (equal travel = equal ratio), and both level sliders share one dB range.
 const PARAMS = [
-  { id: "speed", label: "Jump every", min: 40, max: 3000, log: true, value: 213, unit: "ms" },
+  { id: "speed", label: "Jump every", min: 40, max: 3000, log: true, value: 600, unit: "ms" },
   { id: "loopLength", label: "Loop length", min: 40, max: 3000, log: true, value: 1000, unit: "ms" },
   // Crossfade on each jump: 5 ms just hides the click (staccato, as in 2019); longer blends one loop window into the next (legato).
-  { id: "xfade", label: "Crossfade", min: 5, max: 1000, log: true, value: 5, unit: "ms" },
+  // 600 ms jumps with 300 ms crossfades chosen by ear on 2026-11-29 (2019 was 213 ms and a hard cut).
+  { id: "xfade", label: "Crossfade", min: 5, max: 1000, log: true, value: 300, unit: "ms" },
   { id: "speedSpread", label: "Speed spread", min: 0, max: 4, step: 0.1, value: 2.5, unit: "oct" },
   { id: "brightSpread", label: "Brightness spread", min: 0, max: 8, step: 0.1, value: 6.9, unit: "oct" },
   { id: "dryBrightSpread", label: "Dry brightness spread", min: 0, max: 8, step: 0.1, value: 5, unit: "oct" },
