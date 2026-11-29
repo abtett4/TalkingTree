@@ -16,7 +16,7 @@
 #X obj 230 104 r tt_speed;
 #X msg 20 134 1;
 #X msg 120 134 0;
-#X obj 20 174 metro 213;
+#X obj 20 174 metro 600;
 #X text 110 174 a metro ticks as soon as it starts, f 60;
 #X obj 20 214 random 10001;
 #X obj 20 254 expr fmod(fmod(tt_walk + (\$f1 / 5000 - 1) * tt_jump / 100 * tt_len \, tt_len) + tt_len \, tt_len);
