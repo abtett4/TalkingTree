@@ -29,7 +29,7 @@ the message box with its port (COM3 or COM4 on Windows; check Device Manager).
 The patch handles up to 18 rings (1990 to 2007), so a bigger tree only needs the Arduino sketch to print more
 values per line. Ring N plays year 1990 + N - 1. The test panel shows the 2019 tree's five rings.
 
-Settings live in `lib/tt-params.pd`. Playback jumps every 600 ms (`tt_speed`) with a 300 ms crossfade (`tt_xfade`); `tt_speed 213` and `tt_xfade 5` give the 2019 sound. The output level (`tt_master`) is +18 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
+Settings live in `lib/tt-params.pd`. Playback jumps every 600 ms (`tt_speed`) with a 300 ms crossfade (`tt_xfade`); `tt_speed 213` and `tt_xfade 5` give the 2019 sound. The output level (`tt_master`) is +30 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
 
 ## How it is put together
 
