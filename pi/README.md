@@ -59,7 +59,7 @@ Setup needs the network once. After that the piece never uses it.
 
 3. `sudo reboot`. The piece starts about 20 seconds after power on.
 
-Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there. Messages about
+When it's ready it plays a short two-note chime (about 20 to 30 s after power on) and logs `talkingtree: ready`; set `tt_chime 0` in `lib/tt-params.pd` to turn the chime off. Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there. Messages about
 `/dev/ttyACM0` repeating every 5 s just mean the Arduino isn't plugged in yet.
 
 **Playing it on the Pi's screen.** Stop the background copy, then start the patch window with the same audio setup:

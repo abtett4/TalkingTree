@@ -21,6 +21,10 @@
 #X obj 360 562 v tt_datamax;
 #X msg 120 200 \; tt-sound symbol leaf2;
 #X msg 20 250 \; pd dsp 1;
+#X obj 20 590 delay 1000;
+#X msg 20 620 \; tt-ready bang;
+#X msg 200 620 ready;
+#X obj 200 650 print talkingtree;
 #X connect 5 0 6 0;
 #X connect 6 3 7 0;
 #X connect 7 0 8 0;
@@ -39,3 +43,7 @@
 #X connect 17 1 19 0;
 #X connect 6 1 20 0;
 #X connect 6 0 21 0;
+#X connect 6 0 22 0;
+#X connect 22 0 23 0;
+#X connect 22 0 24 0;
+#X connect 24 0 25 0;
