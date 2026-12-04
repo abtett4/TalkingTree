@@ -35,7 +35,8 @@ dev="plughw:CARD=$card,DEV=0"
 # Arduino: Unos show up as ttyACM*, most clones as ttyUSB*.
 port=""
 for _ in $(seq $port_wait); do
-  port=$(ls /dev/ttyACM* /dev/ttyUSB* 2>/dev/null | head -n 1)
+  # The by-id name stays the same when the Arduino is replugged (ttyACM0 can become ttyACM1).
+  port=$(ls /dev/serial/by-id/* /dev/ttyACM* /dev/ttyUSB* 2>/dev/null | head -n 1)
   [ -n "$port" ] && break
   sleep 1
 done

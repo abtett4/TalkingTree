@@ -25,6 +25,7 @@
 #X obj 20 512 dac~ 1 2;
 #X obj 120 512 s~ tt-out;
 #X obj 600 512 declare -path lib;
+#X obj 220 472 tt-chime~;
 #X connect 10 0 14 0;
 #X connect 11 0 14 0;
 #X connect 12 0 14 0;
@@ -32,3 +33,5 @@
 #X connect 21 0 22 0;
 #X connect 21 0 22 1;
 #X connect 21 0 23 0;
+#X connect 25 0 22 0;
+#X connect 25 0 22 1;

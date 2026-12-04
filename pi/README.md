@@ -29,7 +29,7 @@ the message box with its port (COM3 or COM4 on Windows; check Device Manager).
 The patch handles up to 18 rings (1990 to 2007), so a bigger tree only needs the Arduino sketch to print more
 values per line. Ring N plays year 1990 + N - 1. The test panel shows the 2019 tree's five rings.
 
-Settings live in `lib/tt-params.pd`. Playback jumps every 600 ms (`tt_speed`) with a 300 ms crossfade (`tt_xfade`); `tt_speed 213` and `tt_xfade 5` give the 2019 sound. The output level (`tt_master`) is +18 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
+Settings live in `lib/tt-params.pd`. Playback jumps every 600 ms (`tt_speed`) with a 300 ms crossfade (`tt_xfade`); `tt_speed 213` and `tt_xfade 5` give the 2019 sound. The output level (`tt_master`) is +30 dB because the recordings are quiet; a soft limiter catches the rare peaks. Edit the numbers in the message box and click it to hear the change.
 
 ## How it is put together
 
@@ -59,7 +59,7 @@ Setup needs the network once. After that the piece never uses it.
 
 3. `sudo reboot`. The piece starts about 20 seconds after power on.
 
-Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there. Messages about
+When it's ready it plays a short two-note chime (about 20 to 30 s after power on) and logs `talkingtree: ready`; set `tt_chime 0` in `lib/tt-params.pd` to turn the chime off. Check it is running with `journalctl -u talkingtree -f`. Each touch prints its year there. Messages about
 `/dev/ttyACM0` repeating every 5 s just mean the Arduino isn't plugged in yet.
 
 **Playing it on the Pi's screen.** Stop the background copy, then start the patch window with the same audio setup:
@@ -75,7 +75,7 @@ Opening the patch from Pd's menu instead uses Pd's default audio settings, which
 Nothing in the start-up waits for the network.
 
 **What the start script does.** It waits up to 20 s for a USB sound card. Without one it falls back to the
-headphone jack, which is noisy. It waits up to 10 s for the Arduino. If the Arduino is missing, the patch keeps
+headphone jack, which is noisy. It waits up to 10 s for the Arduino and uses its `/dev/serial/by-id/` name, which survives replugging. If the Arduino goes quiet, the patch retries every 5 s, cycling through ttyACM0/1 and ttyUSB0/1, so unplugging and replugging it while the piece runs recovers on its own. If the Arduino is missing, the patch keeps
 retrying, so it can be plugged in later. If Pd ever exits, it restarts after 3 s.
 
 **Optional, for exhibitions.** Pulling the power can eventually corrupt an SD card. Once everything works, turn on
