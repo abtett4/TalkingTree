@@ -75,7 +75,7 @@ Opening the patch from Pd's menu instead uses Pd's default audio settings, which
 Nothing in the start-up waits for the network.
 
 **What the start script does.** It waits up to 20 s for a USB sound card. Without one it falls back to the
-headphone jack, which is noisy. It waits up to 10 s for the Arduino. If the Arduino is missing, the patch keeps
+headphone jack, which is noisy. It waits up to 10 s for the Arduino and uses its `/dev/serial/by-id/` name, which survives replugging. If the Arduino goes quiet, the patch retries every 5 s, cycling through ttyACM0/1 and ttyUSB0/1, so unplugging and replugging it while the piece runs recovers on its own. If the Arduino is missing, the patch keeps
 retrying, so it can be plugged in later. If Pd ever exits, it restarts after 3 s.
 
 **Optional, for exhibitions.** Pulling the power can eventually corrupt an SD card. Once everything works, turn on
